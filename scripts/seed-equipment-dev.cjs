@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 const Equipment = require('../models/equipment.model');
 
@@ -19,6 +18,7 @@ async function seedEquipment() {
             throw new Error('Incorrect database');
         }
 
+        // Long Tractor
         const equipment = await Equipment.findOneAndUpdate(
             { code: 'TRACTOR-001' },
             {
@@ -33,7 +33,7 @@ async function seedEquipment() {
             },
             {
                 upsert: true,
-                new: true,
+                returnDocument: 'after',
                 runValidators: true
             }
         );
@@ -43,6 +43,33 @@ async function seedEquipment() {
             code: equipment.code,
             name: equipment.name,
             nfcCode: equipment.nfcCode
+        });
+
+        // Small Tractor
+        const smallEquipment = await Equipment.findOneAndUpdate(
+            { code: 'TRACTOR-002' },
+            {
+                $setOnInsert: {
+                    code: 'TRACTOR-002',
+                    name: 'Small',
+                    brand: 'John Deere',
+                    model: 'Pending',
+                    nfcCode: 'tractor-002',
+                    active: true
+                }
+            },
+            {
+                upsert: true,
+                returnDocument: 'after',
+                runValidators: true
+            }
+        );
+
+        console.log('Small equipment ready:');
+        console.log({
+            code: smallEquipment.code,
+            name: smallEquipment.name,
+            nfcCode: smallEquipment.nfcCode
         });
 
     } catch (error) {
